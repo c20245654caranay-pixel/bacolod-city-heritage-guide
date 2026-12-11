@@ -12,8 +12,13 @@ export const landmarks = [
     type: 'Sacred heritage',
     location: 'Downtown Bacolod',
     description: 'A landmark Catholic church whose coral-stone and limestone story reaches back to the city’s 19th-century roots.',
-    image: 'https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1100&q=80',
-    imageAlt: 'Historic stone church with twin towers',
+    image: '/images/san-sebastian-cathedral.jpg',
+    imageAlt: 'San Sebastian Cathedral on Rizal Street in Bacolod City',
+    imageCredit: {
+      name: 'Patrickroque01',
+      source: 'https://commons.wikimedia.org/wiki/File:San_Sebastian_Cathedral_Bacolod_(Rizal_Street,_Bacolod,_Negros_Occidental;_10-31-2022).jpg',
+      license: 'https://creativecommons.org/licenses/by-sa/4.0/',
+    },
   },
   {
     name: 'Capitol Park & Lagoon',

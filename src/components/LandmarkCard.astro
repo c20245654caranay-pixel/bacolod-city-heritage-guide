@@ -7,6 +7,11 @@ interface Props {
     image: string;
     imageAlt: string;
     location: string;
+    imageCredit?: {
+      name: string;
+      source: string;
+      license: string;
+    };
   };
 }
 
@@ -17,6 +22,13 @@ const { item } = Astro.props;
   <div class="feature-image">
     <img src={item.image} alt={item.imageAlt} loading="lazy" />
     <span class="image-label">{item.type}</span>
+    {item.imageCredit && (
+      <span class="image-credit">
+        Photo by <a href={item.imageCredit.source} target="_blank" rel="noopener noreferrer">{item.imageCredit.name}</a>
+        {' · '}
+        <a href={item.imageCredit.license} target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>
+      </span>
+    )}
   </div>
   <div class="feature-body">
     <p class="card-type">Worth a closer look</p>
