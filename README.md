@@ -34,6 +34,8 @@ npm run build
 npm run preview
 ```
 
+Vercel can deploy the repository as a static Astro site using `npm run build` and the generated `dist/` directory.
+
 ## Project structure
 
 ```text
