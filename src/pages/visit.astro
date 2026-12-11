@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import ContactForm from '../components/ContactForm.astro';
+---
+
+<BaseLayout title="Visitor Guide — Plan a Bacolod Visit" description="Practical visitor information for getting to Bacolod, choosing a season and contacting the local tourism desk.">
+  <PageHeader number="03 / Plan a visit" title="Come curious. Leave connected." subtitle="A few practical notes for planning a relaxed visit to Bacolod City and making the most of your time in Negros Occidental." />
+  <section class="section catalog" aria-labelledby="visit-heading">
+    <div class="shell">
+      <div class="page-intro reveal">
+        <div>
+          <p class="eyebrow">Before you arrive</p>
+          <h2 class="display-title" id="visit-heading" style="font-size:clamp(2.4rem,5vw,4rem);line-height:.98">The useful details, all in one place.</h2>
+        </div>
+        <p>Travel conditions, transport schedules and office hours may change. Check with your airline, transport operator or city tourism office before departure.</p>
+      </div>
+      <div class="visit-grid">
+        <div>
+          <div class="info-stack">
+            <article class="info-card reveal">
+              <div class="info-card-top"><span class="info-icon" aria-hidden="true">✈</span><h2>Getting here</h2></div>
+              <p>Fly into Bacolod–Silay Airport, about 15 km north of the city center. Allow roughly 30–45 minutes by road, depending on traffic. Buses and ferries also connect Negros with neighboring islands; check current routes and timetables.</p>
+            </article>
+            <article class="info-card reveal">
+              <div class="info-card-top"><span class="info-icon" aria-hidden="true">☀</span><h2>When to visit</h2></div>
+              <p>October is the lively MassKara season. December to February is often a more comfortable time for exploring outdoors; April usually brings the provincial Panaad festival.</p>
+              <div class="season-strip" aria-label="Season overview">
+                <div><strong>Oct</strong><span>MassKara season</span></div>
+                <div><strong>Dec–Feb</strong><span>Comfortable exploring</span></div>
+                <div><strong>Apr</strong><span>Panaad sa Negros</span></div>
+              </div>
+            </article>
+            <article class="info-card reveal">
+              <div class="info-card-top"><span class="info-icon" aria-hidden="true">⌖</span><h2>Tourism desk</h2></div>
+              <p>Bacolod City Tourism Office · City Government Center, Circumferential Road, Brgy. Villamonte, Bacolod City. Typical weekday hours: Monday–Friday, 8:00 am–5:00 pm. Confirm current service hours with the city before visiting.</p>
+            </article>
+          </div>
+          <aside class="route-note reveal">
+            <strong>Getting around</strong>
+            <p>Use registered taxis, app-based rides or local public transport. For nearby heritage towns such as Silay and Talisay, confirm the best route and return schedule before heading out.</p>
+          </aside>
+        </div>
+        <aside class="contact-panel reveal" aria-labelledby="contact-heading">
+          <p class="eyebrow">Tourism inquiry / visitor feedback</p>
+          <h2 id="contact-heading">Let us know what you’re looking for.</h2>
+          <p>Questions about a landmark, festival or your time in Bacolod? Share a note below.</p>
+          <ContactForm />
+          <p class="form-disclaimer">This demonstration form does not transmit or store messages.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

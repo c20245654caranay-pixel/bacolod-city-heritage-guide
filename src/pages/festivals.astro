@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import FestivalCard from '../components/FestivalCard.astro';
+import { festivals } from '../data/festivals.js';
+---
+
+<BaseLayout title="Festivals & Cultural Calendar — Bacolod Culture Guide" description="Discover MassKara, Panaad sa Negros and more festivals in Bacolod and Negros Occidental.">
+  <PageHeader number="02 / Gatherings" title="The island comes together." subtitle="In Negros, celebration is something shared. Meet the festivals, neighborhood traditions and island-wide gatherings that fill the calendar with color." />
+  <section class="section catalog" aria-labelledby="festivals-heading">
+    <div class="shell">
+      <div class="page-intro reveal">
+        <div>
+          <p class="eyebrow">Four reasons to come together</p>
+          <h2 class="display-title" id="festivals-heading" style="font-size:clamp(2.4rem,5vw,4rem);line-height:.98">Follow the rhythm of Negros.</h2>
+        </div>
+        <p>Dates and programs can change year to year. Look for current announcements from the city or provincial government before booking.</p>
+      </div>
+      <div>
+        {festivals.map((item) => <FestivalCard item={item} />)}
+      </div>
+      <aside class="tips-panel reveal" aria-labelledby="etiquette-heading">
+        <div>
+          <p class="eyebrow">Travel gently</p>
+          <h2 class="display-title" id="etiquette-heading">A little respect goes a long way.</h2>
+          <p>Festivals are living traditions and community celebrations. Be a considerate guest and let the people who make them lead the way.</p>
+        </div>
+        <ul class="tips-list">
+          <li><strong>Ask before you photograph.</strong> Especially during performances, ceremonies or close-up portraits.</li>
+          <li><strong>Leave room for everyone.</strong> Follow crowd guidance and keep routes clear for performers and residents.</li>
+          <li><strong>Choose local when you can.</strong> Support community food stalls, makers and neighborhood vendors.</li>
+          <li><strong>Mind your footprint.</strong> Carry water, use bins and respect sacred spaces and private property.</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+  <div class="shell explore-band reveal">
+    <h3>Make room for the practical details.</h3>
+    <a class="button" href="/visit">Open the visitor guide <span aria-hidden="true">→</span></a>
+  </div>
+</BaseLayout>

@@ -1,16 +1,73 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/Section.astro';
+import { landmarks } from '../data/landmarks.js';
+import { festivals } from '../data/festivals.js';
+
+const featured = [
+  { ...landmarks[0], badge: 'Island stories' },
+  { ...landmarks[1], badge: 'A city landmark' },
+  { ...festivals[0], type: 'Festival', location: 'Every October', badge: 'The City of Smiles' },
+];
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout>
+  <section class="home-hero" aria-labelledby="home-title">
+    <div class="hero-content">
+      <p class="hero-kicker">Negros Occidental · Philippines</p>
+      <h1 class="display-title font-display hero-title" id="home-title">Bacolod,<em>with a smile.</em></h1>
+      <p class="hero-description">A city of generous welcomes, storied streets and celebrations that bring the whole island together.</p>
+      <div class="hero-bottom">
+        <a class="button" href="/landmarks">Explore the heritage <span aria-hidden="true">→</span></a>
+        <span class="hero-note">A local guide to place, people & tradition</span>
+      </div>
+    </div>
+    <span class="hero-scroll" aria-hidden="true">SCROLL TO DISCOVER ↓</span>
+  </section>
+
+  <Section class="intro-section" label="A little about Bacolod" title="Island warmth, told one story at a time">
+    <div class="shell intro-grid">
+      <div class="intro-art reveal">
+        <img src="https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=1200&q=85" alt="Historic tropical city architecture framed by greenery" loading="lazy" />
+        <div class="intro-stamp" aria-label="The City of Smiles">
+          <strong>City<br />of smiles</strong>
+          <span>Maayong pag-abot</span>
+        </div>
+      </div>
+      <div class="intro-copy reveal">
+        <p class="eyebrow">The heart of Negros</p>
+        <h2 class="display-title">Where heritage meets a warm hello.</h2>
+        <p>Bacolod is the capital of Negros Occidental, shaped by the island’s sugarland history and the creative communities who call it home. Its heritage houses, familiar plazas and lively festival calendar reward visitors who take time to look closer.</p>
+        <p>Start downtown, then follow the stories outward—to neighboring heritage towns, shared tables and the joyful masks that made this the City of Smiles.</p>
+        <div class="intro-facts">
+          <div class="intro-fact"><strong>Negros</strong><span>Western Visayas island province</span></div>
+          <div class="intro-fact"><strong>Hiligaynon</strong><span>A language of everyday welcome</span></div>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <Section class="highlights" label="A few good places to begin" title="Small moments, lasting memories" description="From the quiet of a city park to an exuberant street celebration, these are a few first stops for your Bacolod story." linkText="See all heritage places" linkHref="/landmarks">
+    <div class="shell card-grid">
+      {featured.map((item) => (
+        <article class="feature-card reveal">
+          <div class="feature-image">
+            <img src={item.image} alt={item.imageAlt} loading="lazy" />
+            <span class="image-label">{item.badge}</span>
+          </div>
+          <div class="feature-body">
+            <p class="card-type">{item.type ?? 'Heritage place'}</p>
+            <h3>{item.name}</h3>
+            <p>{item.description}</p>
+            <div class="card-meta"><span>{item.location}</span><a href={item.type === 'Festival' ? '/festivals' : '/landmarks'}>Discover →</a></div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </Section>
+
+  <div class="shell explore-band reveal">
+    <h3>Good trips begin with good local stories.</h3>
+    <a class="button" href="/visit">Plan your Bacolod visit <span aria-hidden="true">→</span></a>
+  </div>
+</BaseLayout>

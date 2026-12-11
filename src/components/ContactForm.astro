@@ -1,0 +1,26 @@
+<form class="form-grid" id="contact-form">
+  <div class="form-field">
+    <label for="visitor-name">Your name</label>
+    <input id="visitor-name" name="name" autocomplete="name" required />
+  </div>
+  <div class="form-field">
+    <label for="visitor-email">Email address</label>
+    <input id="visitor-email" name="email" type="email" autocomplete="email" required />
+  </div>
+  <div class="form-field">
+    <label for="visitor-topic">What can we help with?</label>
+    <select id="visitor-topic" name="topic" required>
+      <option value="" selected disabled>Choose a topic</option>
+      <option>Heritage and landmarks</option>
+      <option>Festival visit</option>
+      <option>Getting around</option>
+      <option>Share visitor feedback</option>
+    </select>
+  </div>
+  <div class="form-field">
+    <label for="visitor-message">Message</label>
+    <textarea id="visitor-message" name="message" minlength="10" maxlength="1200" required></textarea>
+  </div>
+  <button class="button" type="submit">Send an inquiry <span aria-hidden="true">→</span></button>
+  <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+</form>

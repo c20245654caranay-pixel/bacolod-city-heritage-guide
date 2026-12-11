@@ -1,43 +1,49 @@
-# Astro Starter Kit: Minimal
+# Bacolod — City of Smiles Culture Guide
+
+A multi-page cultural heritage and visitor guide to Bacolod City and Negros Occidental, Philippines. Explore local landmarks, festival traditions and practical trip information through an editorial-inspired, responsive design.
+
+## Pages
+
+- `/` — destination introduction and featured highlights
+- `/landmarks` — six heritage sites and local attractions
+- `/festivals` — four annual celebrations and visitor etiquette
+- `/visit` — practical visitor information and an accessible inquiry form
+
+## Built with
+
+- Astro 7 with file-based static routes
+- Tailwind CSS 4 and project-specific design tokens
+- GSAP with ScrollTrigger and a reduced-motion preference guard
+- Persistent light/dark theme preference using `localStorage`
+
+The inquiry form is a front-end demonstration. It does not send or store messages.
+
+## Run locally
+
+Requires Node.js 22.23.4 or newer.
 
 ```sh
-npm create astro@latest -- --template minimal
+npm install
+npm run dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Build and preview the static site:
 
-## 🚀 Project Structure
+```sh
+npm run build
+npm run preview
+```
 
-Inside of your Astro project, you'll see the following folders and files:
+## Project structure
 
 ```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+src/
+  components/  Reusable page and content components
+  data/        Landmark and festival content
+  layouts/     Shared site layout, header and footer
+  pages/       Astro routes
+  scripts/     GSAP animations and ScrollTrigger setup
+  styles/      Tailwind import, theme tokens and responsive styles
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Festival dates, opening hours and travel conditions can change. Visitors should confirm current details with the relevant local office or event organizer before traveling.

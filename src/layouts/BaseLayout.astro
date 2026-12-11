@@ -1,0 +1,83 @@
+---
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Bacolod — City of Smiles Heritage & Culture Guide',
+  description = 'Discover the heritage, landmarks, festivals and visitor essentials of Bacolod City, Negros Occidental.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f1e8" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+    <script is:inline>
+      const savedTheme = localStorage.getItem('bacolod-theme');
+      if (savedTheme === 'dark') document.documentElement.dataset.theme = 'dark';
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="progress-track" aria-hidden="true"><span id="scroll-progress"></span></div>
+    <Header />
+    <main id="main-content"><slot /></main>
+    <Footer />
+    <script>
+      import '../scripts/animations.js';
+
+      const themeButton = document.querySelector('#theme-toggle');
+      const menuButton = document.querySelector('#menu-toggle');
+      const navigation = document.querySelector('#primary-navigation');
+
+      themeButton?.setAttribute(
+        'aria-label',
+        document.documentElement.dataset.theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode',
+      );
+
+      themeButton?.addEventListener('click', () => {
+        const isDark = document.documentElement.dataset.theme !== 'dark';
+        document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
+        localStorage.setItem('bacolod-theme', isDark ? 'dark' : 'light');
+        themeButton.setAttribute('aria-label', `Switch to ${isDark ? 'light' : 'dark'} mode`);
+      });
+
+      menuButton?.addEventListener('click', () => {
+        const isOpen = menuButton.getAttribute('aria-expanded') !== 'true';
+        menuButton.setAttribute('aria-expanded', String(isOpen));
+        menuButton.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+        navigation?.classList.toggle('is-open', isOpen);
+      });
+
+      navigation?.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => {
+          navigation.classList.remove('is-open');
+          menuButton?.setAttribute('aria-expanded', 'false');
+          menuButton?.setAttribute('aria-label', 'Open navigation menu');
+        });
+      });
+
+      const contactForm = document.querySelector('#contact-form');
+      contactForm?.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const status = document.querySelector('#form-status');
+        status.textContent = 'Thanks for sharing. This demo form is not connected to an inbox yet.';
+        contactForm.reset();
+      });
+    </script>
+  </body>
+</html>

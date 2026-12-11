@@ -1,0 +1,32 @@
+---
+interface Props {
+  item: {
+    name: string;
+    timing: string;
+    month: string;
+    kind: string;
+    description: string;
+    image: string;
+    imageAlt: string;
+    visitorNote: string;
+  };
+}
+
+const { item } = Astro.props;
+---
+
+<article class="festival-card reveal">
+  <div class="festival-date" aria-label={`Usually held in ${item.timing}`}>
+    <strong>{item.month}</strong>
+    <span>{item.timing}</span>
+  </div>
+  <div class="festival-copy">
+    <div>
+      <span class="festival-kind">{item.kind}</span>
+      <h2>{item.name}</h2>
+      <p>{item.description}</p>
+      <p class="festival-note">Visitor note: {item.visitorNote}</p>
+    </div>
+    <img src={item.image} alt={item.imageAlt} loading="lazy" />
+  </div>
+</article>

@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import LandmarkCard from '../components/LandmarkCard.astro';
+import { landmarks } from '../data/landmarks.js';
+---
+
+<BaseLayout title="Heritage & Landmarks — Bacolod Culture Guide" description="Explore Bacolod landmarks, heritage sites and nearby places of interest in Negros Occidental.">
+  <PageHeader number="01 / Places" title="Places with a past." subtitle="Begin in the city, then wander a little farther. These landmarks offer a first introduction to Bacolod and the layered stories of Negros Occidental." />
+  <section class="section catalog" aria-labelledby="landmarks-heading">
+    <div class="shell">
+      <div class="page-intro reveal">
+        <div>
+          <p class="eyebrow">Six places worth the pause</p>
+          <h2 class="display-title" id="landmarks-heading" style="font-size:clamp(2.4rem,5vw,4rem);line-height:.98">A city is more than its map.</h2>
+        </div>
+        <p>Four city landmarks and two nearby heritage stops make a gentle itinerary. Confirm opening hours with each site before setting out.</p>
+      </div>
+      <div class="card-grid">
+        {landmarks.map((item) => <LandmarkCard item={item} />)}
+      </div>
+    </div>
+  </section>
+  <div class="shell explore-band reveal">
+    <h3>Coming in festival season? See what’s on.</h3>
+    <a class="button" href="/festivals">Browse the festival calendar <span aria-hidden="true">→</span></a>
+  </div>
+</BaseLayout>

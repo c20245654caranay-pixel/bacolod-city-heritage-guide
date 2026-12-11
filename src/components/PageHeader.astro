@@ -1,0 +1,17 @@
+---
+interface Props {
+  number: string;
+  title: string;
+  subtitle: string;
+}
+
+const { number, title, subtitle } = Astro.props;
+---
+
+<section class="page-banner">
+  <div class="shell banner-content">
+    <span class="banner-index reveal">Bacolod field notes · {number}</span>
+    <h1 class="display-title font-display reveal">{title}</h1>
+    <p class="banner-subtitle reveal">{subtitle}</p>
+  </div>
+</section>

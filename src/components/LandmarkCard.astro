@@ -1,0 +1,27 @@
+---
+interface Props {
+  item: {
+    name: string;
+    type: string;
+    description: string;
+    image: string;
+    imageAlt: string;
+    location: string;
+  };
+}
+
+const { item } = Astro.props;
+---
+
+<article class="feature-card landmark-card reveal">
+  <div class="feature-image">
+    <img src={item.image} alt={item.imageAlt} loading="lazy" />
+    <span class="image-label">{item.type}</span>
+  </div>
+  <div class="feature-body">
+    <p class="card-type">Worth a closer look</p>
+    <h2>{item.name}</h2>
+    <p>{item.description}</p>
+    <div class="card-meta"><span>{item.location}</span><span>Negros Occidental</span></div>
+  </div>
+</article>
